@@ -35,4 +35,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/gudang/update-stok', [DashboardController::class, 'updateStok'])->name('gudang.update_stok');
 });
 
+Route::middleware(['auth', 'role:owner'])->group(function () {
+    Route::post('/owner/products/store', [DashboardController::class, 'storeProduct'])->name('owner.products.store');
+});
+
 require __DIR__.'/auth.php';

@@ -1,14 +1,11 @@
 <?php
-<<<<<<< HEAD
 
 namespace App\Http\Controllers;
 
-=======
-namespace App\Http\Controllers;
->>>>>>> 5487bad85a109321ffdf21e6ab4fd914a7572836
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Models\Product;
 
 class DashboardController extends Controller
 {
@@ -82,5 +79,27 @@ class DashboardController extends Controller
             ->update(['stok' => $request->stok_baru, 'updated_at' => now()]);
 
         return redirect()->back()->with('success', 'Stok gudang berhasil diperbarui!');
+    }
+    
+
+    public function storeProduct(Request $request)
+    {
+        
+        $request->validate([
+            'product_name' => 'required|string|max:255',
+            'sku' => 'required|string|unique:products,sku|max:50',
+            'price' => 'required|numeric|min:0',
+        ]);
+
+        
+        Product::create([
+            'name' => $request->product_name,
+            'sku' => $request->sku,
+            'price' => $request->price,
+            
+        ]);
+
+        
+        return redirect()->back()->with('success', 'Produk baru berhasil didaftarkan ke sistem pusat!');
     }
 }
